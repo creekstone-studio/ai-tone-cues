@@ -1,24 +1,43 @@
-# AI 味判据规则与误判边界
+# AI tone cue rules and false-positive boundaries
 
-## 判据不是裁决
+## A cue is not a verdict
 
-六类判据都是**表层可数特征**，机器能稳定识别，但都不能单独证明作者身份。命中判据 = 「这一句值得人看一眼」，不等于「这是 AI 写的」。输出里每条都带「作者可申诉」理由，就是为了让反向举证和正向指控一样容易。
+All six cues are **countable surface features** a machine can detect reliably, and none of them
+alone proves authorship. A cue hit means "this sentence deserves a second look", not "this was
+written by AI". Every item in the output carries an "Author rebuttal" note so that defending
+against a flag is as easy as raising one.
 
-## 六类判据详表
+## The six cues in detail
 
-1. **三段式排比**：`不仅…而且…更`、`首先…其次…最后`、`一方面…另一方面…同时`。人写的议论文也大量使用；命中只说明句式工整，需看是否空洞。
-2. **破折号堆叠**：单句内两个以上破折号插入。部分作者固有文风如此；命中后应看插入内容是否有实质信息。
-3. **模糊归因**：研究表明 / 数据显示 / 专家称 / 众所周知 / 据统计，无具体主体。这类最该改——不是因为像 AI，而是因为不可复核。补上研究标题与发布方即可申诉。
-4. **宣传性形容词**：革命性 / 颠覆性 / 颠覆传统 / 开创性 / 开创未来 / 重塑格局 / 赋能 / 深度融合 / 全面提升 / 行业领先 / 生态闭环 / 重磅 / 绝佳 / 完美。行业术语或真实评价不算；给出依据或换中性表述即可。
-5. **抽象名词堆砌**：维度 / 生态 / 闭环 / 抓手 / 范式 / 底层逻辑 / 方法论 / 价值链 / 顶层设计 中两个以上连用。补具体事例或删冗余即可。
-6. **空泛结尾**：总之 / 综上所述 + 重要意义 / 值得关注 / 启示。改成具体结论即可。
+1. **Three-part parallelism**: "not only… but also… even more", "first… second… finally",
+   "on the one hand… on the other hand… at the same time". Humans write this way too; a hit only
+   says the cadence is tidy — check whether the content is empty.
+2. **Dash density**: two or more em-dash asides in one sentence. Some authors write this way;
+   after a hit, look at whether the asides carry substance.
+3. **Vague attribution**: studies show / data shows / experts say / it is well known / statistics
+   show — with no named source. These are the ones most worth fixing: not because they sound like
+   AI, but because nobody can check them. Name the study title and publisher and the flag is rebutted.
+4. **Promotional adjectives**: revolutionary / game-changing / groundbreaking / pioneering /
+   reshaping the industry / empowering / deeply integrated / fully upgraded / industry-leading /
+   closed-loop ecosystem / blockbuster / stellar / perfect. Industry terms or honest praise do not
+   count; cite evidence or use neutral wording.
+5. **Abstract-noun stacking**: two or more of dimension / ecosystem / closed loop / lever /
+   paradigm / underlying logic / methodology / value chain / top-level design used together.
+   Add a concrete example or cut the redundancy.
+6. **Filler endings**: in conclusion / in summary + of great significance / worth noting /
+   lessons learned. Replace with a concrete conclusion.
 
-## 误判边界（写在输出里）
+The same rules apply to Chinese text with the corresponding Chinese cue words.
 
-- 本工具不判定真伪、不判定作者、不计算 AI 率。
-- 判据命中数多≠AI 写的；命中数少≠人写的。
-- 每条判据都给出「作者可申诉」理由，作者逐条反驳优先于工具结论。
+## Boundaries written into the output
 
-## 与同类工具的分工
+- The tool does not judge authenticity or authorship and does not compute an AI score.
+- Many hits ≠ AI-written; few hits ≠ human-written.
+- Every cue includes an "Author rebuttal" note; the author's line-by-line rebuttal outranks the
+  tool's output.
 
-去 AI 味工具（改）与本工具（标）是两道工序：先用本工具拿到判据清单，作者申诉或修订后，再决定是否用改写工具。本工具不进入改写环节。
+## Division of labour with rewriting tools
+
+De-AI rewriting tools (edit) and this tool (flag) are two separate steps: first get the cue list
+here, let the author rebut or revise, then decide whether a rewriting tool is needed. This tool
+never enters the rewriting step.
